@@ -1,0 +1,98 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+	layout:decorate="/layout/layout">
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport"
+	content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title th:text="${historiaclinica.idHistoriaClinica == 0} ? 'Nueva Historia Clínica' : 'Editar Historia Clínica'">Nueva Historia Clínica</title>
+</head>
+
+<body>
+
+	<div layout:fragment="cargarpaginas">
+
+		<div class="row">
+			<div class="col-md-6 offset-md-3 grid-margin stretch-card">
+				<div class="card">
+					<div class="card-body">
+
+						<div class="d-flex align-items-center mb-2">
+							<a href="javascript:history.back()" class="btn btn-dark btn-icon mr-2" title="Regresar"><i class="mdi mdi-arrow-left"></i></a>
+							<h4 class="card-title mb-0"
+								th:text="${historiaclinica.idHistoriaClinica == 0} ? 'Nueva Historia Clínica' : 'Editar Historia Clínica'">Nueva Historia Clínica</h4>
+						</div>
+						<p class="card-description"
+							th:text="${historiaclinica.idHistoriaClinica == 0} ? 'Registro de una nueva historia clínica' : 'Actualizar historia clínica'">Registro de una nueva historia clínica</p>
+
+						<form
+							th:action="${historiaclinica.idHistoriaClinica == 0} ? @{/historiaclinica/guardar} : @{/historiaclinica/actualizar/{id}(id=${historiaclinica.idHistoriaClinica})}"
+							th:object="${historiaclinica}" method="post" class="forms-sample" onsubmit="return validarHistoriaClinica()">
+
+							<div class="form-group">
+								<label for="idCliente">Cliente</label>
+
+								<select class="form-control js-example-basic-single" th:field="*{idCliente}"
+									id="idCliente" style="width:100%" required>
+									<option value="0">Seleccione un cliente</option>
+									<option th:each="cliente : ${listaClientes}"
+										th:value="${cliente.idCliente}"
+										th:text="${cliente.cedula + ' - ' + cliente.nombres + ' ' + cliente.apellidos}"></option>
+								</select>
+							</div>
+
+							<div class="form-group">
+								<label for="fechaApertura">Fecha de Apertura</label>
+								<input type="date" th:field="*{fechaApertura}"
+									class="form-control" id="fechaApertura" th:min="${historiaclinica.idHistoriaClinica == 0} ? ${T(java.time.LocalDate).now()} : ${null}" max="2030-12-31" onkeydown="return false;" onkeypress="return false;" onkeyup="return false;" onpaste="return false;" required>
+							</div>
+
+							<div class="form-group">
+								<label for="antecedentes">Antecedentes</label>
+								<input type="text" th:field="*{antecedentes}" class="form-control"
+									id="antecedentes" placeholder="Ingrese los antecedentes" maxlength="300" required>
+							</div>
+
+							<div class="form-group">
+								<label for="observacionesGenerales">Observaciones Generales</label>
+								<input type="text" th:field="*{observacionesGenerales}" class="form-control"
+									id="observacionesGenerales" placeholder="Ingrese las observaciones generales" maxlength="300">
+							</div>
+
+							<div class="form-check form-check-flat form-check-primary">
+								<label class="form-check-label"> <input type="checkbox"
+									th:field="*{estado}" class="form-check-input"> Activo
+								</label>
+							</div>
+
+							<input type="hidden" th:field="*{idHistoriaClinica}">
+
+							<button type="submit" class="btn btn-primary mr-2"
+								th:text="${historiaclinica.idHistoriaClinica == 0} ? 'Crear' : 'Actualizar'">Crear</button>
+							<a th:href="@{/historiaclinica}" class="btn btn-dark">Cancelar</a>
+
+						</form>
+
+					</div>
+				</div>
+			</div>
+		</div>
+
+		<script>
+			function validarHistoriaClinica() {
+				var idCliente = document.getElementById('idCliente').value;
+				if (!idCliente || idCliente === '0') {
+					Swal.fire({ icon: 'warning', title: 'Atención', text: 'Debe seleccionar un cliente.' });
+					return false;
+				}
+				return true;
+			}
+		</script>
+
+	</div>
+
+</body>
+
+</html>

@@ -1,0 +1,288 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+	xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+
+
+<head>
+<meta charset="utf-8">
+<meta name="viewport"
+	content="width=device-width, initial-scale=1, shrink-to-fit=no">
+<title>SpectraVision Admin</title>
+<link rel="stylesheet"
+	th:href="@{/assets/vendors/mdi/css/materialdesignicons.min.css}">
+<link rel="stylesheet"
+	th:href="@{/assets/vendors/css/vendor.bundle.base.css}">
+<link rel="stylesheet" th:href="@{/assets/css/style.css}">
+<link rel="stylesheet" th:href="@{/assets/vendors/select2/select2.min.css}">
+<link rel="stylesheet" th:href="@{/assets/vendors/select2-bootstrap-theme/select2-bootstrap.min.css}">
+<link rel="stylesheet" th:href="@{/assets/css/custom.css}">
+
+<!-- Modo claro -->
+<link rel="stylesheet" th:href="@{/assets/css/light-preview.css}"> 
+
+<link rel="shortcut icon" th:href="@{/assets/images/favicon.png}" />
+</head>
+
+
+<body>
+	<div class="container-scroller">
+
+
+		<nav class="sidebar sidebar-offcanvas" id="sidebar">
+
+			<div
+				class="sidebar-brand-wrapper d-none d-lg-flex align-items-center justify-content-center fixed-top">
+				<a class="sidebar-brand brand-logo" th:href="@{/}"><img
+					th:src="@{/assets/images/favicon.png}" alt="logo" /></a> <a
+					class="sidebar-brand brand-logo-mini" th:href="@{/}"><img
+					th:src="@{/assets/images/logo-mini.svg}" alt="logo" /></a>
+			</div>
+
+			<ul class="nav">
+
+
+				<li class="nav-item nav-category"><span class="nav-link">Menú de Navegación</span>
+				</li>
+
+				<li class="nav-item menu-items"><a class="nav-link"
+					th:href="@{/}"> <span class="menu-icon"> <i
+							class="mdi mdi-speedometer"></i>
+					</span> <span class="menu-title">Inicio</span>
+				</a></li>
+
+
+				<!-- Opcion menu clientes -->
+				<li class="nav-item menu-items"><a class="nav-link"
+					th:href="@{/cliente}"> <span class="menu-icon"> <i
+							class="mdi mdi-account-supervisor"></i>
+					</span> <span class="menu-title">Clientes</span>
+				</a></li>
+
+
+				<!-- Opcion menu Historias Clinicas -->
+				<li class="nav-item menu-items"><a class="nav-link"
+					th:href="@{/historiaclinica}"> <span class="menu-icon">
+							<i class="mdi mdi-note-multiple"></i>
+					</span> <span class="menu-title">Historias Clínicas</span>
+				</a></li>
+
+
+				<!-- Opcion menu Examenes Visuales -->
+				<li class="nav-item menu-items"><a class="nav-link"
+					th:href="@{/examenvisual}"> <span class="menu-icon"> <i
+							class="mdi mdi-note-text"></i>
+					</span> <span class="menu-title">Examenes Visuales</span>
+				</a></li>
+
+
+				<!-- Opcion menu Citas -->
+				<li class="nav-item menu-items"><a class="nav-link"
+					th:href="@{/cita}"> <span class="menu-icon"> <i
+							class="mdi mdi-calendar-month"></i>
+					</span> <span class="menu-title">Citas</span>
+				</a></li>
+
+
+				<!-- Opcion menu Certificados -->
+				<li class="nav-item menu-items"><a class="nav-link"
+					th:href="@{/certificado}"> <span class="menu-icon"> <i
+							class="mdi mdi-content-paste"></i>
+					</span> <span class="menu-title">Certificados</span>
+				</a></li>
+
+
+				<!-- Opcion menu Entregas -->
+				<li class="nav-item menu-items"><a class="nav-link"
+					th:href="@{/entrega}"> <span class="menu-icon"> <i
+							class="mdi mdi-glasses"></i>
+					</span> <span class="menu-title">Entregas</span>
+				</a></li>
+
+
+				<!-- Opcion menu Seguimientos -->
+				<li class="nav-item menu-items"><a class="nav-link"
+					th:href="@{/seguimiento}"> <span class="menu-icon"> <i
+							class="mdi mdi-calendar-clock"></i>
+					</span> <span class="menu-title">Seguimientos</span>
+				</a></li>
+
+				<!-- Opcion menu Alertas de Seguimiento -->
+				<li class="nav-item menu-items"><a class="nav-link"
+					th:href="@{/seguimiento/alertas}"> <span class="menu-icon">
+							<i class="mdi mdi-bell-alert"></i>
+					</span> <span class="menu-title">Alertas</span>
+				</a></li>
+
+
+				<!-- Opcion menu Usuarios -->
+				<li class="nav-item menu-items"><a class="nav-link"
+					data-toggle="collapse" href="#menu-usuarios" aria-expanded="false"
+					aria-controls="menu-usuarios"> <span class="menu-icon">
+							<i class="mdi mdi-clipboard-account-outline"></i>
+					</span> <span class="menu-title">Usuarios</span> <i class="menu-arrow"></i>
+				</a>
+					<div class="collapse" id="menu-usuarios">
+						<ul class="nav flex-column sub-menu">
+							<li class="nav-item"><a class="nav-link"
+								th:href="@{/usuario}">Usuarios</a></li>
+							<li class="nav-item"><a class="nav-link" th:href="@{/rol}">Roles</a></li>
+							<li class="nav-item"><a class="nav-link"
+								th:href="@{/usuariorol}">Asignación de Roles</a></li>
+						</ul>
+					</div></li>
+
+			</ul>
+		</nav>
+
+
+
+		<div class="container-fluid page-body-wrapper">
+			<!-- partial:../../partials/_navbar.html -->
+			<nav class="navbar p-0 fixed-top d-flex flex-row">
+				<div
+					class="navbar-brand-wrapper d-flex d-lg-none align-items-center justify-content-center">
+					<a class="navbar-brand brand-logo-mini" th:href="@{/}"><img
+						th:src="@{/assets/images/favicon.png}" alt="logo" /></a>
+				</div>
+				<div
+					class="navbar-menu-wrapper flex-grow d-flex align-items-stretch">
+
+					<button class="navbar-toggler navbar-toggler align-self-center"
+						type="button" data-toggle="minimize">
+						<span class="mdi mdi-menu"></span>
+					</button>
+
+					<ul class="navbar-nav w-100">
+						<li class="nav-item w-100">
+							<form class="nav-link mt-2 mt-md-0 d-none d-lg-flex search"
+								onsubmit="return false;">
+								<input type="text" id="buscadorTabla" class="form-control"
+									placeholder="Buscar paciente por nombre o por cedula">
+							</form>
+						</li>
+					</ul>
+
+
+
+					<ul class="navbar-nav navbar-nav-right">
+
+						<li class="nav-item dropdown"><a class="nav-link"
+							id="profileDropdown" href="#" data-toggle="dropdown">
+								<div class="navbar-profile">
+									<i class="mdi mdi-account-circle-outline" style="font-size: 35px; line-height: 1;"></i>
+									<p class="mb-0 d-none d-sm-block navbar-profile-name"
+										th:text="${session.nombreCompleto} ?: 'Invitado'">Usuario</p>
+									<i class="mdi mdi-menu-down d-none d-sm-block"></i>
+								</div>
+						</a>
+							<div class="dropdown-menu dropdown-menu-right navbar-dropdown preview-list"
+								aria-labelledby="profileDropdown">
+		
+								
+								<a th:href="@{/logout}" class="dropdown-item preview-item">
+									<div class="preview-thumbnail">
+										<div class="preview-icon bg-dark rounded-circle">
+											<i class="mdi mdi-logout text-danger"></i>
+										</div>
+									</div>
+									<div class="preview-item-content">
+										<p class="preview-subject mb-1">Cerrar sesión</p>
+									</div>
+								</a>
+							</div></li>
+					</ul>
+
+
+				</div>
+			</nav>
+
+
+			<div class="main-panel">
+
+				<div class="content-wrapper">
+					<div class="row">
+						<div class="col-12 grid-margin stretch-card">
+							<div class="card">
+								<div class="card-body">
+
+									<div layout:fragment="cargarpaginas"></div>
+
+								</div>
+							</div>
+						</div>
+					</div>
+				</div>
+
+
+
+				<!-- <footer class="footer">
+				<div
+					class="d-sm-flex justify-content-center justify-content-sm-between">
+					<span
+						class="text-muted d-block text-center text-sm-left d-sm-inline-block">Copyright
+						© bootstrapdash.com 2020</span> <span
+						class="float-none float-sm-right d-block mt-1 mt-sm-0 text-center">
+						Free <a
+						href="https://www.bootstrapdash.com/bootstrap-admin-template/"
+						target="_blank">Bootstrap admin templates</a> from
+						Bootstrapdash.com
+					</span>
+				</div>
+			</footer> -->
+			</div>
+		</div>
+	</div>
+
+
+
+
+
+
+
+
+	<script th:src="@{/assets/vendors/js/vendor.bundle.base.js}"></script>
+	<script th:src="@{/assets/vendors/select2/select2.min.js}"></script>
+	<script th:src="@{/assets/vendors/sweetalert2/sweetalert2.all.min.js}"></script>
+	<script th:src="@{/assets/js/off-canvas.js}"></script>
+	<script th:src="@{/assets/js/hoverable-collapse.js}"></script>
+	<script th:src="@{/assets/js/misc.js}"></script>
+	<script th:src="@{/assets/js/settings.js}"></script>
+	<script th:src="@{/assets/js/todolist.js}"></script>
+	<script th:src="@{/assets/js/buscador-tabla.js}"></script>
+	<script th:src="@{/assets/js/select2.js}"></script>
+
+	<script th:inline="javascript">
+		/*<![CDATA[*/
+		var mensajeExitoGlobal = /*[[${mensaje}]]*/ null;
+		var mensajeErrorGlobal = /*[[${error}]]*/ null;
+		/*]]>*/
+
+		if (mensajeExitoGlobal) {
+			Swal.fire({ icon: 'success', title: '¡Listo!', text: mensajeExitoGlobal, timer: 2500, showConfirmButton: false });
+		}
+		if (mensajeErrorGlobal) {
+			Swal.fire({ icon: 'error', title: 'Error', text: mensajeErrorGlobal });
+		}
+
+		document.addEventListener('submit', function (evento) {
+			var form = evento.target;
+			if (!form.classList || !form.classList.contains('form-confirmar')) {
+				return;
+			}
+			evento.preventDefault();
+			Swal.fire({
+				icon: 'warning',
+				title: (form.dataset.mensaje || '¿Confirmar esta acción?') + '?',
+				showCancelButton: true,
+				confirmButtonText: form.dataset.confirmar || 'Sí',
+				cancelButtonText: 'No'
+			}).then(function (resultado) {
+				if (resultado.isConfirmed) {
+					form.submit();
+				}
+			});
+		});
+	</script>
+
+</body>
+</html>
